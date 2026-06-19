@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scoundrel — Solo Dungeon Card Game</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="hud" role="banner">
+      <div class="hud-left">
+        <div class="health" aria-label="Health" title="Health">
+          <label>Health</label>
+          <div class="health-bar" aria-hidden="true"><div id="health-fill"></div></div>
+          <div id="health-text" class="muted">20 / 20</div>
+        </div>
+        <div class="weapon" aria-label="Equipped Weapon">
+          <label>Weapon</label>
+          <div id="weapon-panel">—</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="meta">
+          <div>Turn <span id="turn-counter">0</span></div>
+          <div>Deck <span id="deck-count">0</span></div>
+          <div>Discard <span id="discard-count">0</span></div>
+        </div>
+        <div class="controls">
+          <button id="new-game">New Game</button>
+          <button id="restart">Restart</button>
+          <button id="settings" aria-haspopup="dialog">Settings</button>
+          <button id="avoid" class="danger">Avoid Room</button>
+          <button id="help">Help</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="room" aria-labelledby="room-heading">
+        <h2 id="room-heading">Room</h2>
+        <div id="room-grid" class="grid" role="list" aria-live="polite"></div>
+        <div class="room-actions">
+          <button id="draw-next" class="primary">Draw / Next Room</button>
+        </div>
+      </section>
+
+      <aside class="log" aria-label="Action Log">
+        <h3>Action Log</h3>
+        <div id="log" class="log-list" role="log" aria-live="polite"></div>
+      </aside>
+    </main>
+
+    <div id="modal-help" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button class="modal-close" id="help-close">Close</button>
+        <h2>How to play — Scoundrel</h2>
+        <p>Goal: survive the dungeon. Start at 20 health. Clear the dungeon to win.</p>
+        <h4>Deck Setup</h4>
+        <ul>
+          <li>Start with a 52-card deck, remove Jokers, red face cards, and red Aces.</li>
+          <li>Remaining: monsters (♣/♠), weapons (♦ 2–10), potions (♥ 2–10).</li>
+        </ul>
+        <h4>Room & Turn</h4>
+        <ul>
+          <li>Each turn draw until 4 cards are visible — this is the Room.</li>
+          <li>Choose to Avoid (put all 4 under the deck) — cannot avoid twice in a row.</li>
+          <li>Or Face the Room: resolve 3 of the 4 cards (any order). The 4th becomes first for next Room.</li>
+        </ul>
+        <h4>Cards</h4>
+        <ul>
+          <li>Weapon (♦): equip immediately, discarding your old weapon and its defeated stack.</li>
+          <li>Potion (♥): heal by value (max 20). Only one potion per Room has effect.</li>
+          <li>Monster (♣/♠): if bare-handed take full damage. If weapon-equipped, damage = monster − weapon (min 0).
+            If defeated (weapon ≥ monster) stack the monster on the weapon. Weapon can only be used against monsters with value ≤ the last defeated monster (non-increasing sequence).</li>
+        </ul>
+        <p>Scoring: win by clearing deck (score = remaining health). Lose if health ≤ 0 (score = negative sum of remaining monsters in deck).</p>
+      </div>
+    </div>
+
+    <div id="modal-settings" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button class="modal-close" id="settings-close">Close</button>
+        <h2>Settings</h2>
+        <div class="settings-grid">
+          <label>Seed (optional): <input id="settings-seed" type="text" inputmode="numeric" /></label>
+          <label>Master Volume: <input id="settings-volume" type="range" min="0" max="1" step="0.01" value="1" /></label>
+          <div>
+            <button id="apply-seed-btn">Apply Seed & New Game</button>
+          </div>
+          <div class="save-load">
+            <button id="export-save">Export Save</button>
+            <button id="import-save">Import Save</button>
+            <input id="import-file" type="file" accept="application/json" class="hidden" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-onboard" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2>Welcome to Scoundrel</h2>
+        <p>This short tutorial shows the core loop. You can reopen Settings later to adjust preferences.</p>
+        <ol>
+          <li>Each turn draw until 4 cards are visible — this is the Room.</li>
+          <li>Choose Avoid (cannot twice in a row) or Face the Room (resolve 3 of 4).</li>
+          <li>Use weapons to stack defeated monsters; potions heal once per Room.</li>
+        </ol>
+        <label><input id="onboard-dontshow" type="checkbox" /> Don't show this again</label>
+        <div class="modal-actions"><button id="onboard-close">Got it</button></div>
+      </div>
+    </div>
+
+    <div id="game-over" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2 id="game-over-title">Game Over</h2>
+        <div id="game-over-body"></div>
+        <div class="modal-actions">
+          <button id="go-new">New Game</button>
+          <button id="go-restart">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="debug-panel" class="debug" hidden>
+      <h4>Debug</h4>
+      <label>Seed (optional): <input id="seed-input" /></label>
+      <button id="apply-seed">Shuffle with seed</button>
+      <div id="seed-info"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>

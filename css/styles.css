@@ -1,0 +1,119 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#7dd3fc;
+  --accent-2:#60a5fa;
+  --danger:#ff6b6b;
+  --success:#4ade80;
+  --glass: rgba(255,255,255,0.03);
+  --glass-2: rgba(255,255,255,0.02);
+}
+*{box-sizing:border-box}
+html,body,#app{height:100%}
+body{
+  margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg),#071023);color:#e6eef6;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+
+.hud{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(180deg,var(--glass),transparent);backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+.hud-left{display:flex;gap:16px;align-items:center}
+.health,label{display:block}
+.health{min-width:220px}
+.health-bar{height:12px;background:var(--glass-2);border-radius:8px;overflow:hidden;margin:6px 0}
+#health-fill{height:100%;background:linear-gradient(90deg,var(--success),#80e1a3);width:100%}
+.muted{color:var(--muted);font-size:13px}
+.weapon{min-width:160px}
+#weapon-panel{padding:8px;background:rgba(255,255,255,0.02);border-radius:8px;color:var(--accent-2)}
+.hud-right{display:flex;gap:12px;align-items:center}
+.controls button{margin-left:6px}
+button{background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit;padding:8px 10px;border-radius:8px;cursor:pointer}
+button.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#02203a;border:none}
+button.danger{border-color:rgba(255,255,255,0.06);background:linear-gradient(90deg,var(--danger),#f97373);color:#fff}
+button:focus{outline:3px solid rgba(125,211,252,0.14);outline-offset:2px}
+
+main{display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px}
+.room{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.room .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.card{background:linear-gradient(180deg,var(--card),#081221);border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;transform-style:preserve-3d;perspective:1000px;aspect-ratio:3/4;width:100%;}
+.card:focus{box-shadow:0 6px 18px rgba(0,0,0,0.6),0 0 0 3px rgba(96,165,250,0.12);outline:none}
+.card-inner{position:absolute;inset:0;transition:transform 400ms;transform-origin:center right;transform:rotateY(180deg)}
+.card.flipped .card-inner{transform:rotateY(0deg)}
+.card-inner .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:10px;padding:8px;backface-visibility:hidden}
+.card-back{background:linear-gradient(180deg,#08121b,#061024);color:var(--muted);transform:rotateY(180deg)}
+.card-front{background:linear-gradient(180deg,#0b1220,#071827);color:#fff;transform:rotateY(0deg)}
+.card-front{position:relative;overflow:hidden}
+.card-front img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+.card-front .card-label{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.35);padding:4px 6px;border-radius:6px;font-weight:600;display:flex;gap:8px;align-items:center}
+.card-front .card-label .type{font-size:12px;opacity:0.95;text-transform:uppercase}
+.card-front .card-label .rankSuit{font-size:13px;opacity:0.9}
+.rankSuit{display:flex;gap:6px;align-items:center}
+.rank-text{font-weight:700}
+.suit-text{font-size:14px}
+.suit-diamond{color:#f59e0b} /* yellow */
+.suit-heart{color:#ef4444} /* red */
+.suit-spade{color:#7c3aed} /* purple */
+.suit-club{color:#10b981} /* green */
+.card .rank{font-weight:700;font-size:26px}
+.card .suit{font-size:22px;margin-left:6px}
+.card.weapon{border:2px solid rgba(96,165,250,0.12)}
+.card.potion{border:2px solid rgba(249,115,22,0.10)}
+.card.monster{border:2px solid rgba(34,197,94,0.06)}
+
+.room-actions{margin-top:12px}
+.log{background:rgba(0,0,0,0.3);padding:12px;border-radius:12px;height:60vh;overflow:auto}
+.log-list{max-height:58vh;overflow:auto}
+.log-item{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.02);font-size:13px;color:var(--muted)}
+
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);}
+.modal[aria-hidden="true"]{display:none}
+.modal-content{background:linear-gradient(180deg,#071228,#03101b);padding:18px;border-radius:10px;max-width:720px;width:92%;color:#dbeafe}
+.modal-close{float:right}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+.settings-grid label{display:block}
+.save-load{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+.hidden{display:none}
+
+.debug{position:fixed;right:12px;bottom:12px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+
+@media (max-width:900px){
+  main{grid-template-columns:1fr;}
+  .room .grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* iPad landscape and medium tablets: keep sidebar but adapt grid */
+@media (min-width:700px) and (max-width:1024px){
+  main{grid-template-columns:1fr 300px;gap:12px;padding:14px}
+  .room .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+
+/* Mobile: single column, larger touch targets and stacked HUD */
+@media (max-width:700px){
+  main{grid-template-columns:1fr;padding:12px;gap:12px}
+  .hud{flex-direction:column;align-items:stretch;gap:10px;padding:12px}
+  .hud-left{display:flex;flex-direction:row;gap:12px;align-items:center}
+  .hud-right{display:flex;flex-direction:row;justify-content:space-between;align-items:center}
+  .controls{display:flex;flex-direction:column;gap:8px;width:100%}
+  .controls button{width:100%;padding:12px;font-size:16px}
+  .room .grid{grid-template-columns:1fr;gap:12px}
+  .log{height:36vh}
+  .modal-content{width:96%;padding:14px}
+  .card{width:100%;max-width:420px}
+}
+
+/* Very small phones: increase spacing and touch targets */
+@media (max-width:420px){
+  .controls button{padding:14px;font-size:17px}
+  .card{max-width:360px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card-inner{transition:none}
+}
+
+/* small helpers */
+.muted{opacity:0.9}
+.hidden{display:none}
